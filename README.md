@@ -1,35 +1,50 @@
-# 🌻 Sunflower Classification Project
+# 🌸 Botanika - Bahçıvan Asistanı
 
-Bu proje, ayçiçeği görsellerini yapay zeka kullanarak sınıflandırmak amacıyla geliştirilmiştir.  
-Derin öğrenme teknikleri kullanılarak görüntüler analiz edilmiş ve model eğitilmiştir.
+Botanika, Bilgisayarla Görüye Giriş dersi kapsamında geliştirilmiş bir görüntü işleme ve derin öğrenme projesidir.  
 
-## 🚀 Kullanılan Teknolojiler
+Bu proje, kullanıcıların yüklediği görseller üzerinden 17 farklı çiçek türünü analiz ederek sınıflandırma yapmaktadır. Sistem aynı zamanda tespit edilen çiçek türüne özel bakım önerileri sunarak kullanıcıya yardımcı olmayı amaçlamaktadır.
+
+---
+
+## 🚀 Proje Özellikleri
+
+- 17 farklı çiçek türünü sınıflandırma
+- Görsel yükleme sistemi
+- Gerçek zamanlı analiz sonucu
+- Doğruluk oranı gösterimi
+- Çiçeğe özel bakım önerileri
+- Desteklenmeyen görseller için hata kontrol sistemi
+- Modern ve kullanıcı dostu arayüz
+
+---
+
+## 🧠 Kullanılan Teknolojiler
 
 - Python
 - PyTorch
 - OpenCV
 - NumPy
-- Matplotlib
+- Flask
+- HTML / CSS / JavaScript
 - Jupyter Notebook
 
-## 📂 Veri Seti
+---
 
-Projede çiçek görsellerinden oluşan veri seti kullanılmıştır.  
-Veriler eğitim ve test işlemleri için düzenlenmiş ve ön işleme adımlarından geçirilmiştir.
+## 📊 Proje Süreci
 
-## 🧠 Model Özellikleri
+Proje kapsamında:
 
-- Görüntü sınıflandırma
-- Veri ön işleme
-- Model eğitimi
-- Test ve doğruluk analizi
-- Tahmin sistemi
+- Veri ön işleme işlemleri gerçekleştirildi
+- Derin öğrenme modeli eğitildi
+- Görsel sınıflandırma sistemi geliştirildi
+- Kullanıcı arayüzü tasarlandı
+- Analiz sonuç ekranı oluşturuldu
+
+---
 
 ## ⚙️ Kurulum
 
-Projeyi çalıştırmak için:
+Projeyi bilgisayarınıza klonlayın:
 
 ```bash
 git clone https://github.com/kullaniciadi/projeadi.git
-cd projeadi
-pip install -r requirements.txt
