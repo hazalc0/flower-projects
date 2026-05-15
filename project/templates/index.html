@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botanika - Akıllı Çiçek Rehberi</title>
+    <style>
+        :root {
+            --nature-green: #2d5a4c;
+            --soft-cream: #fdfbf7;
+            --flower-pink: #d98da0;
+            --terra-cotta: #c86b51;
+            --text-color: #3e4f44;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--nature-green);
+            background-image: 
+                url('https://www.transparenttextures.com/patterns/dust.png'),
+                radial-gradient(circle at center, #3e7a68 0%, #2d5a4c 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Köşelere dekoratif yapraklar */
+        body::before {
+            content: '🌿'; position: fixed; top: -10px; left: -10px; font-size: 100px; opacity: 0.2; transform: rotate(-45deg); pointer-events: none;
+        }
+        body::after {
+            content: '🌸'; position: fixed; bottom: -10px; right: -10px; font-size: 100px; opacity: 0.2; pointer-events: none;
+        }
+        .window {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--soft-cream);
+            border-radius: 20px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            z-index: 1;
+        }
+        .window-header {
+            background: #f1ede4;
+            padding: 15px 25px;
+            border-bottom: 1px solid #d3cebc;
+            display: flex;
+            align-items: center;
+        }
+        .dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+        .red { background: #ff5f56; } .yellow { background: #ffbd2e; } .green { background: #27c93f; }
+        .hero-section {
+            padding: 60px 30px;
+            text-align: center;
+            background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+            position: relative;
+        }
+        .hero-section::before {
+            content: '🌸'; position: absolute; left: 5%; top: 10%; font-size: 40px; opacity: 0.6;
+        }
+        .hero-section::after {
+            content: '🌿'; position: absolute; right: 5%; bottom: 10%; font-size: 40px; opacity: 0.6;
+        }
+        h1 {
+            color: var(--nature-green);
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+        p.subtitle {
+            color: #667c6e;
+            margin-bottom: 40px;
+            font-style: italic;
+            font-size: 18px;
+        }
+        .upload-card {
+            background: white;
+            border: 2px solid #e0d9c5;
+            padding: 25px 40px;
+            border-radius: 100px;
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+        .upload-card:hover { transform: scale(1.02); }
+        .file-label {
+            background: var(--terra-cotta);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(200,107,81,0.3);
+        }
+        .file-label:hover { background: #b05a42; transform: translateY(-2px); }
+        .btn-analyze {
+            background: var(--nature-green);
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(45,90,76,0.3);
+        }
+        .btn-analyze:hover { background: #1e3d33; transform: translateY(-2px); }
+        .file-info { color: #8e9a91; font-style: italic; min-width: 150px; font-size: 14px; }
+        input[type="file"] { display: none; }
+        .result-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 0 40px 40px;
+            align-items: start;
+        }
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #eee;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+        .card h3 {
+            color: var(--nature-green);
+            margin-top: 0;
+            border-bottom: 2px solid var(--soft-cream);
+            padding-bottom: 10px;
+        }
+        .care-box {
+            background: #f4f7f2;
+            border-left: 6px solid var(--nature-green);
+            padding: 20px;
+            line-height: 1.8;
+            color: #444;
+            font-size: 16px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        .progress-bar {
+            height: 12px;
+            background: #eee;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #5dade2);
+            transition: width 1s ease-in-out;
+        }
+        .warning-text {
+            background: #fff5f5;
+            color: #c0392b;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #e74c3c;
+            font-weight: bold;
+        }
+        @media (max-width: 850px) {
+            .result-container { grid-template-columns: 1fr; }
+            .upload-card { border-radius: 20px; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="window">
+    <div class="window-header">
+        <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+        <span style="font-size: 14px; color: #888; margin-left: 10px; font-weight: bold;">Botanika - Bahçıvan Asistanı v4.1</span>
+    </div>
+    <div class="hero-section">
+        <h1>Çiçeklerinizi Yakından Tanıyın</h1>
+        <p class="subtitle">En doğru bakımı keşfetmek için bir fotoğraf bırakın...</p>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="upload-card">
+                <label for="flower-file" class="file-label">📸 Fotoğraf Seç</label>
+                <input type="file" id="flower-file" name="image" required onchange="showName()">
+                <span id="name-tag" class="file-info">Henüz seçim yapılmadı...</span>
+                <button type="submit" class="btn-analyze">🔍 Analiz Et</button>
+            </div>
+        </form>
+    </div>
+    {% if result or warning %}
+    <div class="result-container">
+        <div class="card">
+            <h3>📸 Görsel</h3>
+            {% if img_path %}
+                <img src="{{ img_path }}" style="width:100%; border-radius:10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            {% else %}
+                <img src="{{ url_for('static', filename='flower.png') }}" style="width:100%; border-radius:10px; opacity: 0.5;">
+            {% endif %}
+        </div>
+        <div class="card">
+            <h3>🌿 Analiz Sonucu</h3>
+            {% if warning %}
+                <div class="warning-text">
+                    ⚠ Doğruluk oranı %50’nin altında. Bu görsel çiçek olarak tanımlanamadı veya sistemin desteklediği 17 çiçek türü içinde değildir.
+                </div>
+            {% else %}
+                <p style="font-size: 18px;"><b>Tür:</b> <span style="color: var(--nature-green); font-weight: bold;">{{ result }}</span></p>
+                <p><b>Doğruluk:</b> %{{ "%.2f"|format(confidence|float) }}</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ confidence }}%;"></div>
+                </div>
+                <div class="care-box">
+                    <strong>Bakım Önerisi:</strong><br>
+                    {{ care }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+<script>
+    function showName() {
+        const fileInput = document.getElementById('flower-file');
+        const nameTag = document.getElementById('name-tag');
+        if (fileInput.files.length > 0) {
+            nameTag.innerText = "Seçilen: " + fileInput.files[0].name;
+            nameTag.style.color = "#2d5a4c";
+            nameTag.style.fontWeight = "bold";
+        }
+    }
+</script>
+</body>
+</html>
